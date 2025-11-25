@@ -173,6 +173,11 @@ public class BookServiceImpl implements BookService {
                 Row row = sheet.getRow(i);
                 if (row == null) continue;
 
+                String title = getCellValueAsString(row.getCell(0));
+                if (title == null || title.isEmpty()) {
+                    continue; // bỏ dòng không có book name
+                }
+
                 Book book = new Book();
                 book.setTitle(getCellValueAsString(row.getCell(0)));
                 book.setDescription(getCellValueAsString(row.getCell(4)));

@@ -39,4 +39,6 @@ public interface BorrowRequestItemRepository extends JpaRepository<BorrowRequest
             @Param("requestStatusCompleted") int requestStatusCompleted,
             @Param("itemStatusList") List<Integer> itemStatusList
     );
+
+
 }

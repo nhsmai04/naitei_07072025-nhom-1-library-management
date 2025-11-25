@@ -57,4 +57,8 @@ public interface BorrowRequestRepository extends JpaRepository<BorrowRequest, In
     @NonNull
     @EntityGraph(attributePaths = {"user", "borrowRequestItems"})
     Optional<BorrowRequest> findById(@NonNull Integer id);
+
+    @Query("SELECT bri FROM BorrowRequest bri WHERE bri.user.id = :id AND bri.status IN (:statuses)")
+    @EntityGraph(attributePaths = {"user", "borrowRequestItems"})
+    List<BorrowRequest> findByStatusAndUser(@Param("statuses") List<Integer> statuses, @Param("id") Integer id);
 }
